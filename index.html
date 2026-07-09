@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고객 정보 수집</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <!-- 1. 입력 폼 영역 -->
+    <div id="form-container">
+      <div class="header">
+        <h1>고객 정보 등록</h1>
+        <p>원활한 서비스 제공을 위해 아래 정보를 입력해주세요.</p>
+      </div>
+
+      <form id="customer-form" novalidate>
+        <!-- 이름 필드 -->
+        <div class="form-group">
+          <label for="name">이름 <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            maxlength="50"
+            placeholder="홍길동"
+          >
+          <p id="error-name" class="error-msg hidden"></p>
+        </div>
+
+        <!-- 전화번호 필드 -->
+        <div class="form-group">
+          <label for="phone">전화번호 <span class="required">*</span></label>
+          <input 
+            type="tel" 
+            id="phone" 
+            name="phone" 
+            placeholder="010-1234-5678"
+          >
+          <p id="error-phone" class="error-msg hidden"></p>
+        </div>
+
+        <!-- 이메일 필드 (선택) -->
+        <div class="form-group">
+          <label for="email">이메일 <span class="optional">(선택)</span></label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="example@email.com"
+          >
+          <p id="error-email" class="error-msg hidden"></p>
+        </div>
+
+        <!-- 메모 필드 (선택) -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="memo">메모 <span class="optional">(선택)</span></label>
+            <span id="memo-counter" class="counter">0 / 500자</span>
+          </div>
+          <textarea 
+            id="memo" 
+            name="memo" 
+            rows="4"
+            maxlength="500"
+            placeholder="추가적인 요청사항이 있다면 적어주세요."
+          ></textarea>
+          <p id="error-memo" class="error-msg hidden"></p>
+        </div>
+
+        <!-- 시스템 에러 메시지 노출부 -->
+        <div id="system-error" class="system-error-box hidden"></div>
+
+        <!-- 제출 버튼 -->
+        <button type="submit" id="submit-btn">
+          <span class="btn-text">제출하기</span>
+        </button>
+
+        <p class="security-info">
+          입력하신 정보는 안전하게 저장되며 화면에 공개되지 않습니다.
+        </p>
+      </form>
+    </div>
+
+    <!-- 2. 완료 화면 영역 (기본 숨김) -->
+    <div id="success-container" class="hidden text-center">
+      <div class="success-icon-wrapper">
+        <svg class="success-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2>제출되었습니다 ✓</h2>
+      <p class="success-desc">
+        보내주신 소중한 정보가 성공적으로 기록되었습니다.<br>안전하게 관리하겠습니다.
+      </p>
+      <button id="reset-btn">
+        다시 작성하기
+      </button>
+    </div>
+  </div>
+
+  <!-- app.js를 ES 모듈 타입으로 로드 -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
